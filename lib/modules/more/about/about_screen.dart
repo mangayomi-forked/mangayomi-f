@@ -199,7 +199,7 @@ class AboutScreen extends ConsumerWidget {
                             onPressed: () {
                               _launchInBrowser(
                                 Uri.parse(
-                                  'https://github.com/mangayomi-forked/mangayomi-forked',
+                                  'https://github.com/mangayomi-forked/mangayomi-f',
                                 ),
                               );
                             },

@@ -4,13 +4,13 @@
  <img width=180px height=180px src="assets/app_icons/icon_fork.png"/>
 </p>
 
-<h1 align="center"> Mangayomi Forked </h1>
+<h1 align="center"> Mangayomi F </h1>
 
 A fork of the Mangayomi reader, continued on the framework it used before the Shiori rewrite.
 
 ## Install
 
-Download an installer from [Releases](https://github.com/mangayomi-forked/mangayomi-forked/releases).
+Download an installer from [Releases](https://github.com/mangayomi-forked/mangayomi-f/releases).
 
 ## Extensions
 

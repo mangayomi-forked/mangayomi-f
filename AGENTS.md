@@ -1,13 +1,13 @@
-[mangayomi-forked/mangayomi-forked](https://github.com/mangayomi-forked/mangayomi-forked) is a release only repo. Do not try to do edits here. If you want to contribute to this app, the development repo is [mangayomi-forked/mangayomi-forked-dev](https://github.com/mangayomi-forked/mangayomi-dev), and this repo's content can be find at [apps/mangayomi-forked](https://github.com/mangayomi-forked/mangayomi-dev/tree/main/apps/mangayomi-forked). So clone that repo and do contribution there.
+[mangayomi-forked/mangayomi-f](https://github.com/mangayomi-forked/mangayomi-f) is a release only repo. Do not try to do edits here. If you want to contribute to this app, the development repo is [mangayomi-forked/mangayomi-dev](https://github.com/mangayomi-forked/mangayomi-dev), and this repo's content can be find at [apps/mangayomi-f](https://github.com/mangayomi-forked/mangayomi-dev/tree/main/apps/mangayomi-f). So clone that repo and do contribution there.
 
-# Mangayomi Forked
+# Mangayomi F
 
 A fork of the Mangayomi reader and watcher, on the framework it used before the
 rewrite. Sources come from extension repositories the user adds; the app ships
 none.
 
 Monorepo layout, commits, CI and release rules are in the repository root
-`AGENTS.md`. This app lives in `apps/mangayomi-forked/` on `main`.
+`AGENTS.md`. This app lives in `apps/mangayomi-f/` on `main`.
 
 ## Where things are
 
@@ -16,7 +16,7 @@ Monorepo layout, commits, CI and release rules are in the repository root
   `lib/eval/` extensions, `lib/providers/` shared state, `lib/utils/` and
   `lib/l10n/` strings, and the native bridge under `lib/ffi/` and
   `lib/src/rust/`. Flutter, Riverpod, Isar. It is shared with
-  `apps/mangayomi-forked-shiori/` and consumed from `pubspec.yaml` by relative
+  `apps/mangayomi-f-shiori/` and consumed from `pubspec.yaml` by relative
   path, never by a published version or submodule. Core and app changes can
   land in the same pull request.
 - `lib/` is the interface half: the screens under `lib/modules/`, `main.dart`,
