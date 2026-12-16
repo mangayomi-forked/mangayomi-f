@@ -63,8 +63,8 @@ jobs:
             echo "error: source tarball did not contain a repository directory" >&2
             exit 1
           fi
-          if [ ! -f "$root/apps/mangayomi-forked/pubspec.yaml" ]; then
-            echo "error: apps/mangayomi-forked/pubspec.yaml missing from $SOURCE_SHA" >&2
+          if [ ! -f "$root/apps/mangayomi-f/pubspec.yaml" ]; then
+            echo "error: apps/mangayomi-f/pubspec.yaml missing from $SOURCE_SHA" >&2
             exit 1
           fi
           if [ ! -f "$root/packages/mangayomi-core/pubspec.yaml" ]; then
@@ -79,9 +79,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          version="$(grep -m1 '^version:' "$SRC_ROOT/apps/mangayomi-forked/pubspec.yaml" | sed 's/^version: //; s/+.*//' | tr -d '\r' | xargs || true)"
+          version="$(grep -m1 '^version:' "$SRC_ROOT/apps/mangayomi-f/pubspec.yaml" | sed 's/^version: //; s/+.*//' | tr -d '\r' | xargs || true)"
           if [ -z "$version" ]; then
-            echo "error: no version found in apps/mangayomi-forked/pubspec.yaml" >&2
+            echo "error: no version found in apps/mangayomi-f/pubspec.yaml" >&2
             exit 1
           fi
           tag="v$version"
@@ -146,7 +146,7 @@ jobs:
           set -euo pipefail
           while IFS= read -r -d '' entry; do
             cp -a "$entry" "$GITHUB_WORKSPACE/"
-          done < <(find "$SRC_ROOT/apps/mangayomi-forked" -mindepth 1 -maxdepth 1 \
+          done < <(find "$SRC_ROOT/apps/mangayomi-f" -mindepth 1 -maxdepth 1 \
             ! -name .github ! -name .git -print0)
           mkdir -p "$GITHUB_WORKSPACE/packages/mangayomi-core"
           while IFS= read -r -d '' entry; do
@@ -386,7 +386,7 @@ jobs:
         run: |
           flutter build macos --release --verbose
           brew install create-dmg
-          create-dmg --volname Mangayomi-${{ needs.prepare.outputs.tag }}-macos --window-pos 200 120 --window-size 800 450 --icon-size 100 --app-drop-link 600 185 Mangayomi-${{ needs.prepare.outputs.tag }}-macos.dmg "build/macos/Build/Products/Release/Mangayomi Forked.app"
+          create-dmg --volname Mangayomi-${{ needs.prepare.outputs.tag }}-macos --window-pos 200 120 --window-size 800 450 --icon-size 100 --app-drop-link 600 185 Mangayomi-${{ needs.prepare.outputs.tag }}-macos.dmg "build/macos/Build/Products/Release/Mangayomi F.app"
 
       - name: upload artifact macos dmg
         uses: actions/upload-artifact@v7
