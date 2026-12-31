@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mangayomi_core/models/settings.dart';
 import 'package:mangayomi_core/providers/l10n_providers.dart';
+import 'package:mangayomi_core/providers/reader_preferences_providers.dart';
 import 'package:mangayomi_core/utils/extensions/build_context_extensions.dart';
 import 'package:mangayomi/modules/more/settings/reader/providers/reader_state_provider.dart';
 import 'package:super_sliver_list/super_sliver_list.dart';
@@ -58,6 +59,20 @@ class ReaderScreen extends ConsumerWidget {
     final readerHideThreshold = ref.watch(readerHideThresholdStateProvider);
     final showNavigationOverlayOnStart = ref.watch(
       showNavigationOverlayOnStartStateProvider,
+    );
+    final verticalChapterNavigator = ref.watch(
+      readerVerticalNavigatorEnabledStateProvider,
+    );
+    final verticalNavigatorOnLeft = ref.watch(
+      readerVerticalNavigatorOnLeftStateProvider,
+    );
+    final verticalNavigatorHeight = ref.watch(
+      readerVerticalNavigatorHeightStateProvider,
+    );
+    final showActionsOnLongTap = ref.watch(readerLongTapActionsStateProvider);
+    final loadAheadOnlyOnWifi = ref.watch(readerLoadAheadWifiOnlyStateProvider);
+    final showContentInCutout = ref.watch(
+      readerShowContentInCutoutStateProvider,
     );
     final flashOnPageChange = ref.watch(flashOnPageChangeStateProvider);
     final flashColor = ref.watch(flashColorStateProvider);
@@ -358,6 +373,20 @@ class ReaderScreen extends ConsumerWidget {
               ),
             ),
 
+            SwitchListTile(
+              value: loadAheadOnlyOnWifi,
+              title: Text(context.l10n.load_ahead_only_on_wifi),
+              subtitle: Text(
+                context.l10n.load_ahead_only_on_wifi_summary,
+                style: const TextStyle(fontSize: 11),
+              ),
+              onChanged: (value) {
+                ref
+                    .read(readerLoadAheadWifiOnlyStateProvider.notifier)
+                    .set(value);
+              },
+            ),
+
             ListTile(
               onTap: () {
                 showDialog(
@@ -428,6 +457,17 @@ class ReaderScreen extends ConsumerWidget {
                 title: Text(context.l10n.fullscreen),
                 onChanged: (value) {
                   ref.read(fullScreenReaderStateProvider.notifier).set(value);
+                },
+              ),
+
+            if (isMobile)
+              SwitchListTile(
+                value: showContentInCutout,
+                title: Text(context.l10n.show_content_in_cutout),
+                onChanged: (value) {
+                  ref
+                      .read(readerShowContentInCutoutStateProvider.notifier)
+                      .set(value);
                 },
               ),
 
@@ -735,6 +775,14 @@ class ReaderScreen extends ConsumerWidget {
               },
             ),
 
+            SwitchListTile(
+              value: showActionsOnLongTap,
+              title: Text(context.l10n.show_actions_on_long_tap),
+              onChanged: (value) {
+                ref.read(readerLongTapActionsStateProvider.notifier).set(value);
+              },
+            ),
+
             ListTile(
               onTap: () {
                 showDialog(
@@ -904,6 +952,68 @@ class ReaderScreen extends ConsumerWidget {
                     .set(value);
               },
             ),
+
+            SwitchListTile(
+              value: verticalChapterNavigator,
+              title: Text(context.l10n.vertical_chapter_navigator),
+              onChanged: (value) {
+                ref
+                    .read(readerVerticalNavigatorEnabledStateProvider.notifier)
+                    .set(value);
+              },
+            ),
+
+            if (verticalChapterNavigator) ...[
+              SwitchListTile(
+                value: verticalNavigatorOnLeft,
+                title: Text(context.l10n.vertical_navigator_on_left),
+                onChanged: (value) {
+                  ref
+                      .read(readerVerticalNavigatorOnLeftStateProvider.notifier)
+                      .set(value);
+                },
+              ),
+              ListTile(
+                title: Text(
+                  '${context.l10n.vertical_navigator_height}: ${(verticalNavigatorHeight * 100).round()}%',
+                ),
+                subtitle: TvEscapableSlider(
+                  enabled: isTv,
+                  onDecrease: () => ref
+                      .read(readerVerticalNavigatorHeightStateProvider.notifier)
+                      .set(
+                        double.parse(
+                          (verticalNavigatorHeight - 0.05)
+                              .clamp(0.1, 0.8)
+                              .toStringAsFixed(2),
+                        ),
+                      ),
+                  onIncrease: () => ref
+                      .read(readerVerticalNavigatorHeightStateProvider.notifier)
+                      .set(
+                        double.parse(
+                          (verticalNavigatorHeight + 0.05)
+                              .clamp(0.1, 0.8)
+                              .toStringAsFixed(2),
+                        ),
+                      ),
+                  child: Slider(
+                    min: 0.1,
+                    max: 0.8,
+                    divisions: 70,
+                    label: '${(verticalNavigatorHeight * 100).round()}%',
+                    value: verticalNavigatorHeight.clamp(0.1, 0.8).toDouble(),
+                    onChanged: (value) {
+                      ref
+                          .read(
+                            readerVerticalNavigatorHeightStateProvider.notifier,
+                          )
+                          .set(double.parse(value.toStringAsFixed(2)));
+                    },
+                  ),
+                ),
+              ),
+            ],
 
             SwitchListTile(
               value: flashOnPageChange,

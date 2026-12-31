@@ -21,9 +21,7 @@ import 'package:mangayomi_core/utils/extensions/build_context_extensions.dart';
 /// whether sync is currently on or off) and, if so, whether it's on.
 (bool hasServer, bool syncOn) _syncState(WidgetRef ref) {
   final syncPreference = ref.read(synchingProvider(syncId: 1));
-  final hasServer =
-      (syncPreference.authToken?.isNotEmpty ?? false) &&
-      (syncPreference.server?.isNotEmpty ?? false);
+  final hasServer = syncPreference.isConnected;
   return (hasServer, syncPreference.syncOn);
 }
 
@@ -33,26 +31,33 @@ import 'package:mangayomi_core/utils/extensions/build_context_extensions.dart';
 /// a confirmation declined, a conflict sheet dismissed. Callers that act on
 /// the result, like the first-run screen, need to tell that apart from a
 /// restore that went through.
-Future<bool> performRestore(BuildContext context, WidgetRef ref) async {
+Future<bool> performRestore(
+  BuildContext context,
+  WidgetRef ref, {
+  String? path,
+}) async {
   String? safetyBackupPath;
   try {
-    final file = await FilePicker.pickFile(
-      linuxOptions: const LinuxOptions(lockParentWindow: true),
-    );
-    if (file?.path == null || !context.mounted) return false;
-    final path = file!.path!;
+    if (path == null) {
+      final file = await FilePicker.pickFile(
+        linuxOptions: const LinuxOptions(lockParentWindow: true),
+      );
+      if (file?.path == null || !context.mounted) return false;
+      path = file!.path!;
+    }
+    final resolvedPath = path;
     // A successful restore pushes to the sync server automatically, so a
     // wrong backup here could overwrite good server data — ask first.
     final (hasServer, syncOn) = _syncState(ref);
 
-    final backupType = peekBackupType(path);
+    final backupType = peekBackupType(resolvedPath);
     final isMihonFamily =
         backupType == BackupType.mihon ||
         backupType == BackupType.aniyomi ||
         backupType == BackupType.neko;
 
     if (backupType == BackupType.mangayomi) {
-      return await _performMangayomiRestore(context, ref, path);
+      return await _performMangayomiRestore(context, ref, resolvedPath);
     }
 
     if (!isMihonFamily) {
@@ -72,7 +77,7 @@ Future<bool> performRestore(BuildContext context, WidgetRef ref) async {
       try {
         await ref.watch(
           doRestoreProvider(
-            path: path,
+            path: resolvedPath,
             context: context,
             syncAfterRestore: syncAfterRestore,
           ).future,
@@ -84,7 +89,7 @@ Future<bool> performRestore(BuildContext context, WidgetRef ref) async {
     }
 
     final l10n = context.l10n;
-    final preview = previewTachiBkImport(path);
+    final preview = previewTachiBkImport(resolvedPath);
     if (preview == null) {
       botToast("Unsupported or unrecognized backup file.");
       return false;
@@ -168,7 +173,7 @@ Future<bool> performRestore(BuildContext context, WidgetRef ref) async {
       if (!context.mounted) return false;
       await ref.watch(
         doRestoreProvider(
-          path: path,
+          path: resolvedPath,
           context: context,
           merge: keepExisting,
           categoryDecisions: categoryDecisions,
