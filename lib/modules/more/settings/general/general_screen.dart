@@ -268,7 +268,9 @@ class _GeneralStateScreen extends ConsumerState<GeneralScreen> {
               onTap: () => ref
                   .read(onboardingCompletedStateProvider.notifier)
                   .showAgain(),
-              title: Text(context.l10n.onboarding_replay),
+              title: Text(
+                '${context.l10n.onboarding_replay} (${context.l10n.this_device_only})',
+              ),
               subtitle: Text(
                 context.l10n.onboarding_replay_subtitle,
                 style: TextStyle(fontSize: 11, color: context.secondaryColor),
@@ -276,7 +278,9 @@ class _GeneralStateScreen extends ConsumerState<GeneralScreen> {
             ),
             ListTile(
               onTap: () => _showCfProxyDialog(context),
-              title: Text(context.l10n.cloudflare_bypass_proxy),
+              title: Text(
+                '${context.l10n.cloudflare_bypass_proxy} (${context.l10n.this_device_only})',
+              ),
               subtitle: Text(
                 CfProxyStore.url.isEmpty
                     ? 'Optional FlareSolverr / Byparr URL'
@@ -556,7 +560,9 @@ class _GeneralStateScreen extends ConsumerState<GeneralScreen> {
             // so this is the one platform where a named browser is possible.
             if (Platform.isLinux)
               ListTile(
-                title: Text(context.l10n.open_external_links_with),
+                title: Text(
+                  '${context.l10n.open_external_links_with} (${context.l10n.this_device_only})',
+                ),
                 subtitle: Text(_externalBrowserLabel(context)),
                 onTap: _pickExternalBrowser,
               ),
@@ -577,7 +583,9 @@ class _GeneralStateScreen extends ConsumerState<GeneralScreen> {
             ),
             SwitchListTile(
               value: enableDiscordRpc,
-              title: Text(l10n.enable_discord_rpc),
+              title: Text(
+                '${l10n.enable_discord_rpc} (${l10n.this_device_only})',
+              ),
               onChanged: (value) {
                 ref.read(enableDiscordRpcStateProvider.notifier).set(value);
                 if (value) {
@@ -589,7 +597,9 @@ class _GeneralStateScreen extends ConsumerState<GeneralScreen> {
             ),
             SwitchListTile(
               value: hideDiscordRpcInIncognito,
-              title: Text(l10n.hide_discord_rpc_incognito),
+              title: Text(
+                '${l10n.hide_discord_rpc_incognito} (${l10n.this_device_only})',
+              ),
               onChanged: (value) {
                 ref
                     .read(hideDiscordRpcInIncognitoStateProvider.notifier)
@@ -598,7 +608,9 @@ class _GeneralStateScreen extends ConsumerState<GeneralScreen> {
             ),
             SwitchListTile(
               value: rpcShowReadingWatchingProgress,
-              title: Text(l10n.rpc_show_reading_watching_progress),
+              title: Text(
+                '${l10n.rpc_show_reading_watching_progress} (${l10n.this_device_only})',
+              ),
               onChanged: (value) {
                 ref
                     .read(rpcShowReadingWatchingProgressStateProvider.notifier)
@@ -607,14 +619,16 @@ class _GeneralStateScreen extends ConsumerState<GeneralScreen> {
             ),
             SwitchListTile(
               value: rpcShowTitleState,
-              title: Text(l10n.rpc_show_title),
+              title: Text('${l10n.rpc_show_title} (${l10n.this_device_only})'),
               onChanged: (value) {
                 ref.read(rpcShowTitleStateProvider.notifier).set(value);
               },
             ),
             SwitchListTile(
               value: rpcShowCoverImage,
-              title: Text(l10n.rpc_show_cover_image),
+              title: Text(
+                '${l10n.rpc_show_cover_image} (${l10n.this_device_only})',
+              ),
               onChanged: (value) {
                 ref.read(rpcShowCoverImageStateProvider.notifier).set(value);
               },

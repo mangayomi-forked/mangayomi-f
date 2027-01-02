@@ -32,7 +32,9 @@ class _PlayerDecoderScreenState extends ConsumerState<PlayerDecoderScreen> {
           children: [
             SwitchListTile(
               value: enableHardwareAccel,
-              title: Text(context.l10n.enable_hardware_accel),
+              title: Text(
+                '${context.l10n.enable_hardware_accel} (${context.l10n.this_device_only})',
+              ),
               subtitle: Text(
                 context.l10n.enable_hardware_accel_info,
                 style: TextStyle(fontSize: 11, color: context.secondaryColor),
@@ -118,7 +120,9 @@ class _PlayerDecoderScreenState extends ConsumerState<PlayerDecoderScreen> {
                   },
                 );
               },
-              title: Text(context.l10n.hwdec),
+              title: Text(
+                '${context.l10n.hwdec} (${context.l10n.this_device_only})',
+              ),
               subtitle: Text(
                 hwdecMode,
                 style: TextStyle(fontSize: 11, color: context.secondaryColor),
@@ -126,7 +130,9 @@ class _PlayerDecoderScreenState extends ConsumerState<PlayerDecoderScreen> {
             ),
             SwitchListTile(
               value: useGpuNext,
-              title: Text(context.l10n.enable_gpu_next),
+              title: Text(
+                '${context.l10n.enable_gpu_next} (${context.l10n.this_device_only})',
+              ),
               subtitle: Text(
                 context.l10n.enable_gpu_next_info,
                 style: TextStyle(fontSize: 11, color: context.secondaryColor),
@@ -191,7 +197,9 @@ class _PlayerDecoderScreenState extends ConsumerState<PlayerDecoderScreen> {
                   },
                 );
               },
-              title: Text(context.l10n.debanding),
+              title: Text(
+                '${context.l10n.debanding} (${context.l10n.this_device_only})',
+              ),
               subtitle: Text(
                 debandingType.name,
                 style: TextStyle(fontSize: 11, color: context.secondaryColor),
@@ -199,7 +207,9 @@ class _PlayerDecoderScreenState extends ConsumerState<PlayerDecoderScreen> {
             ),
             SwitchListTile(
               value: useYUV420P,
-              title: Text(context.l10n.use_yuv420p),
+              title: Text(
+                '${context.l10n.use_yuv420p} (${context.l10n.this_device_only})',
+              ),
               subtitle: Text(
                 context.l10n.use_yuv420p_info,
                 style: TextStyle(fontSize: 11, color: context.secondaryColor),

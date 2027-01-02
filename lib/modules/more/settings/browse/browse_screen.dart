@@ -82,9 +82,7 @@ class BrowseSScreen extends ConsumerWidget {
                     ListTile(
                       onTap: () => context.push('/extensionServer'),
                       title: Text(
-                        isMobile
-                            ? l10n.android_proxy_server
-                            : l10n.android_proxy_server_mihon,
+                        '${isMobile ? l10n.android_proxy_server : l10n.android_proxy_server_mihon} (${l10n.this_device_only})',
                       ),
                       subtitle: Text(
                         isMobile

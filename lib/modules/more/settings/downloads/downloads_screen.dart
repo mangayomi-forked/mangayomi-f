@@ -499,7 +499,9 @@ class _DownloadsScreenState extends ConsumerState<DownloadsScreen> {
                   ref.read(downloadLocationStateProvider.notifier).set(result);
                 }
               },
-              title: Text(l10n.download_location),
+              title: Text(
+                '${l10n.download_location} (${l10n.this_device_only})',
+              ),
               subtitle: Text(
                 downloadLocation.$2.isEmpty
                     ? downloadLocation.$1
@@ -543,7 +545,7 @@ class _DownloadsScreenState extends ConsumerState<DownloadsScreen> {
                     child: Row(
                       children: [
                         Text(
-                          context.l10n.local_folder,
+                          '${context.l10n.local_folder} (${context.l10n.this_device_only})',
                           style: TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.w600,

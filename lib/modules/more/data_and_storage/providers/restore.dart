@@ -51,6 +51,8 @@ import 'package:mangayomi_core/repositories/source_preference_repository.dart';
 import 'package:mangayomi_core/repositories/source_repository.dart';
 import 'package:mangayomi_core/repositories/track_repository.dart';
 import 'package:mangayomi_core/repositories/update_repository.dart';
+import 'package:mangayomi_core/services/sync/sync_change_collector.dart'
+    show preserveDeviceLocalSettings;
 import 'package:mangayomi_core/services/sync_server.dart';
 import 'package:mangayomi_core/utils/constant.dart';
 import 'package:protobuf/protobuf.dart';
@@ -415,7 +417,7 @@ Future<void> restoreBackup(
                   .map(
                     (settings) => currentSettings == null
                         ? settings
-                        : _preserveDeviceLocalSettings(
+                        : preserveDeviceLocalSettings(
                             settings,
                             currentSettings,
                           ),
@@ -1248,22 +1250,6 @@ void _saveHistory({
     }
   }
   return (seconds: durationMs ~/ 1000, lastReadMs: lastReadMs);
-}
-
-Settings _preserveDeviceLocalSettings(Settings incoming, Settings current) {
-  return incoming
-    ..id = current.id
-    ..localFolders = current.localFolders
-    ..namedLocalFolders = current.namedLocalFolders
-    ..downloadLocalFolderName = current.downloadLocalFolderName
-    ..askDownloadDestination = current.askDownloadDestination
-    ..androidProxyServer = current.androidProxyServer
-    ..jrePath = current.jrePath
-    ..extensionServerPath = current.extensionServerPath
-    ..updatesLastSeenAt = current.updatesLastSeenAt
-    ..libraryLastCategoryIdMangas = current.libraryLastCategoryIdMangas
-    ..libraryLastCategoryIdAnime = current.libraryLastCategoryIdAnime
-    ..libraryLastCategoryIdNovel = current.libraryLastCategoryIdNovel;
 }
 
 void _invalidateCommonState(Ref ref) {

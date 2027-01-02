@@ -211,9 +211,8 @@ class _ExtensionServerScreenState extends ConsumerState<ExtensionServerScreen> {
               ],
               const SizedBox(height: 24),
               ExtensionServerStatusTile(
-                label: Platform.isIOS
-                    ? l10n.app_install_location
-                    : l10n.install_location,
+                label:
+                    '${Platform.isIOS ? l10n.app_install_location : l10n.install_location} (${l10n.this_device_only})',
                 value: _selectedInstallDirectory,
                 exists:
                     _selectedInstallDirectory.isNotEmpty &&
@@ -222,14 +221,15 @@ class _ExtensionServerScreenState extends ConsumerState<ExtensionServerScreen> {
               const SizedBox(height: 12),
               if (_requiresJre) ...[
                 ExtensionServerStatusTile(
-                  label: l10n.jre_executable,
+                  label: '${l10n.jre_executable} (${l10n.this_device_only})',
                   value: _jrePath,
                   exists: _jreExists,
                 ),
                 const SizedBox(height: 12),
               ],
               ExtensionServerStatusTile(
-                label: l10n.extension_server_jar,
+                label:
+                    '${l10n.extension_server_jar} (${l10n.this_device_only})',
                 value: _extensionServerPath,
                 exists: _serverExists,
               ),
@@ -264,7 +264,8 @@ class _ExtensionServerScreenState extends ConsumerState<ExtensionServerScreen> {
               ),
               const SizedBox(height: 12),
               ExtensionServerStatusTile(
-                label: l10n.android_proxy_server,
+                label:
+                    '${l10n.android_proxy_server} (${l10n.this_device_only})',
                 value: androidProxyServer,
                 exists: androidProxyServer.isNotEmpty,
               ),
@@ -283,7 +284,9 @@ class _ExtensionServerScreenState extends ConsumerState<ExtensionServerScreen> {
                         },
                       ),
                       icon: const Icon(Icons.edit_outlined),
-                      label: Text(l10n.set_proxy_address),
+                      label: Text(
+                        '${l10n.set_proxy_address} (${l10n.this_device_only})',
+                      ),
                     ),
                   ),
                   const SizedBox(width: 12),
@@ -309,7 +312,9 @@ class _ExtensionServerScreenState extends ConsumerState<ExtensionServerScreen> {
                 ),
                 SwitchListTile(
                   contentPadding: EdgeInsets.zero,
-                  title: Text(l10n.start_server_on_launch),
+                  title: Text(
+                    '${l10n.start_server_on_launch} (${l10n.this_device_only})',
+                  ),
                   value: autoStartServer,
                   onChanged: ref
                       .read(
@@ -365,7 +370,8 @@ class _ExtensionServerScreenState extends ConsumerState<ExtensionServerScreen> {
                     ),
                     const SizedBox(height: 12),
                     ExtensionServerStatusTile(
-                      label: l10n.android_proxy_server,
+                      label:
+                          '${l10n.android_proxy_server} (${l10n.this_device_only})',
                       value: androidProxyServer,
                       exists: androidProxyServer.isNotEmpty,
                     ),
@@ -386,7 +392,9 @@ class _ExtensionServerScreenState extends ConsumerState<ExtensionServerScreen> {
                               },
                             ),
                             icon: const Icon(Icons.edit_outlined),
-                            label: Text(l10n.set_proxy_address),
+                            label: Text(
+                              '${l10n.set_proxy_address} (${l10n.this_device_only})',
+                            ),
                           ),
                         ),
                         const SizedBox(width: 12),
@@ -1017,9 +1025,7 @@ class _DownloadProgressView extends StatelessWidget {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            LinearProgressIndicator(
-              value: total > 0 ? received / total : null,
-            ),
+            LinearProgressIndicator(value: total > 0 ? received / total : null),
             const SizedBox(height: 8),
             Text(
               total > 0
